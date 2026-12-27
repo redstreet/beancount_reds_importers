@@ -135,6 +135,8 @@ class Importer(investments.Importer, csvreader.Importer):
                     numeric_value = re.sub(r"[^0-9\.]", "", row["Current value"])
                     numeric_price = re.sub(r"[^0-9\.]", "", row["Last price"])
                     inferred_price = round(abs(float(numeric_value)) / abs(float(quantity)), 4)
+                    if inferred_price == 0:
+                        return quantity
 
                     if float(numeric_price) / inferred_price > 90:
                         # the provided prices is ~100x the calculated price
